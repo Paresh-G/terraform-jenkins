@@ -19,6 +19,14 @@ pipeline {
             }
         }
 
+        stage('Terraform Format') {
+            steps {
+                dir('simple-ec2-with-remote-backend') {
+                    sh 'terraform fmt'
+                }
+            }
+        }
+
         stage('Terraform Plan') {
             steps {
                 dir('simple-ec2-with-remote-backend') {
