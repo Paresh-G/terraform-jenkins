@@ -6,7 +6,6 @@ pipeline {
         stage('scm checkout') {
             steps {
                 // Get some code from a GitHub repository
-                // git 'https://github.com/jglick/simple-maven-project-with-tests.git'
                 
                 checkout scmGit(branches: [[name: '*/master']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/Paresh-G/terraform-jenkins.git']])
             }
