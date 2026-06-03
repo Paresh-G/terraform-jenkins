@@ -13,13 +13,17 @@ pipeline {
 
         stage('Terraform Init') {
             steps {
-                sh 'terraform init'
+                    dir('simple-ec2-with-remote-backend') {
+                       sh 'terraform init'
+                }
             }
         }
 
         stage('Terraform Plan') {
             steps {
-                sh 'terraform plan'
+                dir('simple-ec2-with-remote-backend') {
+                    sh 'terraform plan'
+                }
             }
         }
 
@@ -32,7 +36,9 @@ pipeline {
 
         stage('Terraform Apply') {
             steps {
-                sh 'terraform apply -auto-approve'
+                dir('simple-ec2-with-remote-backend') {
+                    sh 'terraform apply -auto-approve'
+                }
             }
         }
     }
